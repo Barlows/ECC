@@ -49,6 +49,8 @@ function checkRuntime(runtimeRoot, extension, loader, installedHome = false) {
       const active = await load("plugins/ecc-hooks")
       assert.equal(active.default, entry.default)
       assert.equal(typeof active.ECCHooksPlugin, "function")
+      assert.equal(active.default.server, active.ECCHooksPlugin)
+      assert.deepEqual(await plugins.default.server({}), {})
       const plugin = await active.ECCHooksPlugin({
         client: { app: { log: (event) => logs.push(event.body) } },
         $: () => { throw new Error("Unexpected shell execution") },

@@ -102,6 +102,7 @@ export const ECCHooksPlugin = async (input: {
 
 export const ECCHooksPluginDefinition = {
   id: "ecc-hooks",
+  server: ECCHooksPlugin,
   async setup(ctx: any): Promise<() => void> {
     const directory: string = ctx?.location?.directory ?? process.cwd()
 

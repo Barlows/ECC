@@ -23,6 +23,9 @@
 
 export default {
   id: "ecc-hooks-entry",
+  async server() {
+    return {}
+  },
   setup() {
     return () => {}
   },
